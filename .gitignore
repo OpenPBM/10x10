@@ -1,0 +1,74 @@
+
+# Arduino/ESP32
+*.ino.cpp
+*.ino.cpp.o
+*.elf
+*.hex
+*.eep
+build/
+*.bin
+*.o
+*.d
+*.lst
+*.map
+.pio/
+.vscode/
+.ino.eeprom
+
+# KiCad
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.pro-bak
+*.bak
+*.kicad_prl
+*.kicad_drc
+*.kicad_mod
+*.sch-bak
+*.net
+*.rpt
+*.gbrjob
+*.drl.bak
+*-cache.lib
+fp-info-cache
+sym-lib-table
+*.tmp
+*.zip  # Exclude temporary Gerber ZIPs, commit final ones manually
+
+# General
+.DS_Store
+*.log
+*.pyc
+__pycache__/
+*.bak
+*.tmp
+*.swp
+*.swo
+*.swn
+*.swp
+node_modules/
+dist/
+*.tgz
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+
+# IDE and editor files
+*.code-workspace
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Large media (if not using Git LFS)
+assets/videos/*.mp4  # Use Git LFS for videos
+assets/images/*.jpg  # Use Git LFS for large images
+assets/images/*.png
+
+# Sensitive data
+.env
+*.key
+*.pem
+*.secret
