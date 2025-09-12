@@ -287,3 +287,10 @@ subsection 3.2.
   8.6 This Licence shall not be enforceable except by a Licensor
       acting as such, and third party beneficiary rights are
       specifically excluded.
+
+
+Commons Clause License Condition v1.0
+
+The above software is licensed under CERN-OHL-P, but the following Commons Clause condition applies:
+
+The above software may not be manufactured or sold for commercial purposes without explicit permission from the copyright holder.
