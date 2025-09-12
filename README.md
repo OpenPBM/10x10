@@ -14,7 +14,7 @@ The hardware designs (schematics, PCB layouts, etc.) located in the `/hardware` 
 **Summary:** This license allows you to share and adapt the hardware for non-commercial purposes, with attribution, and requires any derivatives to be shared under the same license.
 
 ### Software license
-The software and firmware located in the `/firmware` directory are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**. A copy of the full license text can be found in `/firmware/LICENSE.md`.
+The software and firmware located in the `/software/firmware` and  `/software/app` directories are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**. A copy of the full license text can be found in `/software/firmware/LICENSE.md` and `/software/app/LICENSE.md`.
 
 **Summary:** This license allows you to share and adapt the code for non-commercial purposes, with attribution, and requires any derivatives to be shared under the same license.
 
