@@ -1,6 +1,26 @@
 # 10x10
 Open-source 10x10 photobiomodulation (PBM) panels for hair recovery, acne, anti-aging, arthritis, and fat reduction.
 
+## Overview
+10x10 is an open-source project that provides designs and firmware for creating 10x10 photobiomodulation (PBM) panels. These panels are intended for various therapeutic applications, including hair recovery, acne treatment, anti-aging, arthritis relief, and fat reduction.
 
-## License
-Licenses are specific to /hardware and /firmware domains. See specific LICENSE.md for details.
+
+## Licensing
+This project contains both hardware and software components, each governed by its own license file to ensure clarity.
+
+### Hardware license
+The hardware designs (schematics, PCB layouts, etc.) located in the `/hardware` directory are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**. A copy of the full license text can be found in `/hardware/LICENSE.md`.
+
+**Summary:** This license allows you to share and adapt the hardware for non-commercial purposes, with attribution, and requires any derivatives to be shared under the same license.
+
+### Software license
+The software and firmware located in the `/firmware` directory are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**. A copy of the full license text can be found in `/firmware/LICENSE.md`.
+
+**Summary:** This license allows you to share and adapt the code for non-commercial purposes, with attribution, and requires any derivatives to be shared under the same license.
+
+### Commercial licensing
+For any use of this project for commercial purposes, including manufacturing and selling products based on these designs and software, you must obtain a separate commercial license.
+
+To inquire about a commercial license, please contact **OpenPBM** at **info@openpbm.org**.
+
+Please include details about your intended use and any specific requirements you may have.
