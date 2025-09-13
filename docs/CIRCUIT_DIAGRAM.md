@@ -2,14 +2,16 @@
 
 ## Primary Panel Circuit Diagram
 ```
+
 +----------------------------------------------+
-| 24V 5A PSU (Mean Well LRS-100-24)            |
-| [1866-3296-ND] + Surge Protector [TL1469-ND] |
+| 24V 5A PSU (Generic)                         |
+| [WINGONEER 24V 5A Adapter]                   |
+| + Surge Protector [BSV604tt6]                |
 |       +24V ----------------+                 |
 |       GND -----------------+                 |
 |                           |                  |
-|                           [10A Fuse]         |
-|                           [F2417-ND]         |
+|                           [630mA Fuse]       |
+|                           [486-1694-ND]      |
 +----------------------------------------------+
                     |
                     +-------------------+  
@@ -21,7 +23,7 @@
                         |   +-----------+--+  
                         |   | Solid-State  |  
                         |   | Relay        |  
-                        |   | [Z3050-ND]   |  
+                        |   | [CC2141-ND]  |  
                         |   +------+-------+  
                         |          | Control (to Arduino D5)
                         |          |  
@@ -29,64 +31,84 @@
                         |   |      |  
                         +---+------+---+
                             |      |   |
-                            |      |   +----> To Fan (12V, AFB0812HH 60 CFM)
-                            |      |        [603-1022-ND]
+                            |      |   +----> To Fan (12V, Noctua NF-A8 PWM)
+                            |      |        [377-2563-ND]
                             |      |  
-                            |      +--------> To LED Drivers (PWM on D3)
+                            |      +--------> To LED Drivers (PWM on D6)
                             |  
                             |  
          +-------------------------------------------------------------+
-         | 4x PWM LED Drivers (Recom RCD-24-0.70/PL) [945-1408-ND]     |                                       |
-         | Driver 1: 10x 660nm [1497-1286-2-ND]                        |
-         | Driver 2: 10x 660nm + 10x 465nm [1497-1279-2-ND]            |
-         | Driver 3: 10x 465nm                                         |
-         | Driver 4: 15x 850nm [160-1183-ND] + 15x 905nm [VSLY5940-ND] |
+         | 4x PWM LED Drivers (Mean Well LDD-L-700DA) [LDD-L-700DA]    |
+         | Driver 1: 20x 660nm [1497-1286-2-ND]                       |
+         | Driver 2: 20x 660nm + 20x 465nm [1497-1279-2-ND]           |
+         | Driver 3: 20x 465nm                                        |
+         | Driver 4: 15x 850nm [160-1183-ND] + 15x 905nm [VSLY5940-ND]|
          +-------------------------------------------------------------+
                         |  
                         |  
          +--------------------------------------------------+
-         | Arduino Uno [1050-1024-ND]                       |
-         | D5 ----> Relay Control                           |
-         | A0 ----> 3-Pos Toggle [360-2367-ND]              |
-         | D2/D3 --> Rotary Encoder [PEC11R-4215F-S0024-ND] |
+         | Arduino UNO R4 Minima [ABX00080]                 |
+         | D2 ----> Rotary Encoder A [PEC11R-4215F-S0024-ND] |
+         | D3 ----> Rotary Encoder B [PEC11R-4215F-S0024-ND] |
          | D4 ----> Stop Button [CKN9112-1-ND]              |
-         | D12 ---> Start Button [CKN9112-1-ND]             |
-         | D13 ---> Pause Button [CKN9112-1-ND]             |
-         | SDA/SCL -> LCD [NHD-0216K3Z-NSW-BBW-ND]          |
-         | D22 ----> Expansion Mode Sense [WM2002-ND]       |
-         | D6 ----> Expansion Relay Control                 |
-         | D7 ----> DS18B20 [DS18B20+-ND]                   |
+         | D5 ----> Relay 1 (Primary) [CC2141-ND]           |
+         | D6 ----> PWM for LED Drivers [LDD-L-700DA]       |
          | D8 ----> Buzzer [102-3741-ND]                    |
          | D9 ----> LED Active [160-1145-ND]                |
          | D11 ---> LED End [160-1145-ND]                   |
-         | D3 ----> PWM for Drivers                         |
+         | D12 ---> Pause Button [CKN9112-1-ND]             |
+         | D13 ---> Start Button [CKN9112-1-ND]             |
+         | A0 ----> TMP36 Sensor [TMP36GT9Z-ND]             |
+         | A1 ----> 3-Position Toggle [360-2367-ND]         |
+         | A4 ----> I2C SDA (LCD, Mux) [16x2 LCD I2C]       |
+         | A5 ----> I2C SCL (LCD, Mux) [16x2 LCD I2C]       |
          +--------------------------------------------------+
                         |  
-         +--------------------------------------+
-         | Shielded 4-Pin Connector [WM2002-ND] |
-         | Pin 1: GND                           |
-         | Pin 2: 5V                            |
-         | Pin 3: Mode Sense (to D22)           |
-         | Pin 4: Relay Control (to D6)         |
-         +--------------------------------------+
+         +------------------------------------------+
+         | PCA9548 I2C Mux [296-1651-1-ND]          |
+         | SDA ----> Arduino A4                     |
+         | SCL ----> Arduino A5                     |
+         | A0-A2 --> Address (0x70)                 |
+         | SD0-SC7 --> Expansion Bus Channels       |
+         +------------------------------------------+
                         |  
-                        +----> To Expansion Panel (shielded cable)
+         +------------------------------------------+
+         | Phoenix Contact PT 2.5 [277-5974-ND]     |
+         | Pin 1: GND                               |
+         | Pin 2: 3.3V                              |
+         | Pin 3: SDA (from PCA9548 SD0-SD7)        |
+         | Pin 4: SCL (from PCA9548 SC0-SC7)        |
+         +------------------------------------------+
+                        |  
+                        +----> To Expansion Panels (Qwiic cables)
+
 ```
-Notes
-: Added start (D12), pause (D13), and stop (D4) buttons; Bluetooth RX (D10); LED indicators (D9 active, D11 end); 905nm LEDs; PWM dimming; shielded cables. Scalp mode bypasses 465nm driver.
+**Notes**
+ * PSU: Generic 24V 5A (Amazon, WINGONEER); surge protector (Belkin, BSV604tt6).
+ * Fuse: Schurter 0034.3115 (630mA, 486-1694-ND).
+ * Fan: Noctua NF-A8 PWM (377-2563-ND, 12V, ~55 CFM).
+ * Drivers: Mean Well LDD-L-700DA (700mA, PWM on D6). LED counts adjusted to match BOM (80x 660nm, 60x 465nm, 30x 850nm, 30x 905nm across both panels).
+ * Arduino: UNO R4 Minima [ABX00080]. D6 for PWM, D7 for mode sense (no D22). Bluetooth removed; no D10.
+ * Scalp mode (mode = 1) bypasses 465nm driver via code logic.
+ * Replaced Qwiic connector with PCA9548 mux (address 0x70) and Phoenix Contact terminal block for fan-out to 15 expansions.
+ * Added 4.7kΩ pull-ups (A104444CT-ND) on SDA/SCL for bus stability.
+ * I2C Setup: A4/A5 to PCA9548, which branches to 8 sub-buses (SD0/SC0 to SD7/SC7). Each sub-bus supports 2 expansions (PCA9555 at 0x20–0x2E). Qwiic cables connect to terminal block.
+ * Power: 3.3V from UNO R4 Minima to PCA9548 and expansions via Qwiic (<50mA each). 24V PSU local for LEDs/relays/fans.
 
 ---
 
 ## Expansion Panel Circuit Diagram
 ```
+
 +----------------------------------------------+
-| 24V 5A PSU (Mean Well LRS-100-24)            |
-| [1866-3296-ND] + Surge Protector [TL1469-ND] |
+| 24V 5A PSU (Generic)                         |
+| [WINGONEER 24V 5A Adapter]                   |
+| + Surge Protector [BSV604tt6]                |
 |       +24V ----------------+                 |
 |       GND -----------------+                 |
 |                           |                  |
-|                           [10A Fuse]         |
-|                           [F2417-ND]         |
+|                           [630mA Fuse]       |
+|                           [486-1694-ND]      |
 +----------------------------------------------+
                     |
                     +-------------------+  
@@ -98,43 +120,55 @@ Notes
                         |   +-----------+--+  
                         |   | Solid-State  |  
                         |   | Relay        |  
-                        |   | [Z3050-ND]   |  
+                        |   | [CC2141-ND]  |  
                         |   +------+-------+  
-                        |          | Control (from Primary D6)
+                        |          | Control (from PCA9555 GPIO1)
                         |          |  
                         |  +24V   GND 
                         |   |      |  
                         +---+------+---+
                             |      |   |
-                            |      |   +----> To Fan (12V, AFB0812HH 60 CFM)
-                            |      |        [603-1022-ND]
+                            |      |   +----> To Fan (12V, Noctua NF-A8 PWM)
+                            |      |        [377-2563-ND]
                             |      |  
                             |      +--------> To LED Drivers
                             |  
                             |  
          +-------------------------------------------------------------+
-         | 4x PWM LED Drivers (Recom RCD-24-0.70/PL)  [945-1408-ND]    |
-         | Driver 1: 10x 660nm [1497-1286-2-ND]                        |
-         | Driver 2: 10x 660nm + 10x 465nm [1497-1279-2-ND]            |
-         | Driver 3: 10x 465nm                                         |
-         | Driver 4: 15x 850nm [160-1183-ND] + 15x 905nm [VSLY5940-ND] |
+         | 4x PWM LED Drivers (Mean Well LDD-L-700DA) [LDD-L-700DA]    |
+         | Driver 1: 20x 660nm [1497-1286-2-ND]                       |
+         | Driver 2: 20x 660nm + 20x 465nm [1497-1279-2-ND]           |
+         | Driver 3: 20x 465nm                                        |
+         | Driver 4: 15x 850nm [160-1183-ND] + 15x 905nm [VSLY5940-ND]|
          +-------------------------------------------------------------+
                         |  
          +------------------------------------------+
-         | 2-Pos Toggle Switch [360-2359-ND]        |
-         | Output ----> Mode Sense (to Primary D22) |
+         | PCA9555 I2C Expander [296-1651-1-ND]     |
+         | SDA ----> Qwiic Pin 3                    |
+         | SCL ----> Qwiic Pin 4                    |
+         | GPIO0 --> 2-Pos Toggle [360-2359-ND]     |
+         | GPIO1 --> Relay Control [CC2141-ND]      |
+         | A0-A2 --> Address (0x20-0x2E)            |
          +------------------------------------------+
                         |  
          +------------------------------------------+
-         | Shielded 4-Pin Connector [WM2002-ND]     |
+         | Qwiic Connector (4-pin) [CAB-14686]      |
          | Pin 1: GND                               |
-         | Pin 2: 5V                                |
-         | Pin 3: Mode Sense (from Toggle)          |
-         | Pin 4: Relay Control (from D6)           |
+         | Pin 2: 3.3V                              |
+         | Pin 3: SDA (to PCA9555)                  |
+         | Pin 4: SCL (to PCA9555)                  |
          +------------------------------------------+
                         |  
-                        +----> To Primary Panel (shielded cable)
+                        +----> To Primary Panel (Qwiic cable)
+
 ```
 
-Notes
-: Unchanged (2-position toggle, 905nm LEDs, shielded connector).
+**Notes**
+ * Qwiic connector direct to PCA9555 (no terminal block). PWM fixed at 50% (adjustable via PCA9555 GPIO2 if needed).
+ * I2C Setup: PCA9555 (0x20–0x2E, set via A0–A2 jumpers). GPIO0 reads toggle (HIGH=Body, LOW=Scalp), GPIO1 drives relay.
+ * Power: 3.3V from primary via Qwiic. 24V local for LEDs/relays/fans.
+ * Scalp Mode: Bypasses 465nm driver (code logic).
+ * Same PSU, fuse, and fan as Primary Panel.
+ * Drivers: Mean Well LDD-L-700DA; same LED distribution as Primary.
+ * Toggle: 2-position (NKK M2012SS1W01, 360-2359-ND) for Body/Scalp, wired to D7.
+ * Relay control from Primary D6; mode sense to D7 (no D22).
