@@ -1,0 +1,60 @@
+
+%FSLAX24Y24*%  ; Absolute coordinates, 2.4 format
+%MOIN*%        ; Units in inches
+%LPD*%         ; Positive polarity
+
+; Board Outline (GML)
+G01*
+%ADD10R,12.0X12.0*%  ; Rectangular board 12"x12"
+D10*
+X0Y0D02*            ; Start at (0,0)
+X12000Y0D01*        ; Line to (12,0)
+X12000Y12000D01*    ; Line to (12,12)
+X0Y12000D01*        ; Line to (0,12)
+X0Y0D01*            ; Close to (0,0)
+D02*
+
+; Top Copper Layer (GTL)
+%LPD*%
+%ADD11C,0.010*%     ; 10mil signal trace
+%ADD12C,0.020*%     ; 20mil power trace
+D11*
+; Example LED traces (simplified, 10x10 grid, 1.2" spacing)
+X1200Y1200D02*      ; LED1 (660nm) at (1.2,1.2)
+X1300Y1200D01*      ; Connect to driver
+D12*
+X0Y0D02*            ; Power trace from terminal block
+X12000Y0D01*        ; To relay
+; Control section (Arduino, ESP32, etc.)
+X2000Y11000D02*     ; Arduino pin D3 (PWM)
+X2200Y11000D01*     ; To driver PWM input
+; Add more traces for buttons, LCD, etc.
+
+; Top Solder Mask (GTS)
+%LPD*%
+%ADD13R,0.015X0.015*%  ; Pad mask
+D13*
+X1200Y1200D03*         ; Mask for LED1 pad
+; Add masks for all LEDs, drivers, etc.
+
+; Drill File (TXT)
+%MOIN*%
+T01C0.0394          ; 1mm drill for LED pins
+X1200Y1200          ; LED1 hole
+; Add holes for 100 LEDs, connectors, etc.
+T02C0.1575          ; 4mm mounting holes
+X500Y500            ; Corner hole 1
+X11500Y500          ; Corner hole 2
+X11500Y11500        ; Corner hole 3
+X500Y11500          ; Corner hole 4
+M30                 ; End of drill file
+
+; Top Silkscreen (GTO)
+%LPD*%
+%ADD14C,0.008*%     ; 8mil text
+D14*
+X1000Y11500D02*     ; Label near Arduino
+G75*                ; Text
+*Arduino Uno*
+D03*
+; Add labels for buttons, LCD, etc.

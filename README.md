@@ -4,6 +4,11 @@ Open-source 10x10 photobiomodulation (PBM) panels for hair recovery, acne, anti-
 ## Overview
 10x10 is an open-source project that provides designs and firmware for creating 10x10 photobiomodulation (PBM) panels. These panels are intended for various therapeutic applications, including hair recovery, acne treatment, anti-aging, arthritis relief, and fat reduction.
 
+## Getting Started
+1. [Build Guide](docs/BUILD_GUIDE.md)
+2. [BOM](BOM.csv)
+3. [Firmware](software/firmware/src/main.ino)
+4. [Mobile App](software/app)
 
 ## Licensing
 This project contains both hardware and software components, each governed by its own license file to ensure clarity.
